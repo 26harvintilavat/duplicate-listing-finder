@@ -1,5 +1,17 @@
 # Tech Ahir Duplicate Listing Finder
 
+## Quick demo
+
+With Python 3.12+ and uv available, run from the repository root using the six fully synthetic listings included in this repo:
+
+```powershell
+uv run python -m duplicate_listing_finder --input examples/listings_demo.csv --output groups.csv
+```
+
+**Expected demo results:** 6 listings, 4 product groups, 2 duplicate groups, and 2 singletons. DEMO-001/DEMO-002 match despite word order, case and memory formatting differences; DEMO-003/DEMO-004 match with reordered words and equivalent 1 L/1000 ml units. DEMO-005 (X1 Pro) stays separate from the X1 base model, and DEMO-006 (X2) is also a singleton. These are demo results, separate from the 500-row assessment results below.
+
+This command overwrites `groups.csv`. To preserve an existing assessment output, change `--output` to a temporary path outside the repository. The synthetic input is included in Git; the root assessment input and `groups.csv` remain ignored.
+
 ## Setup and run
 
 Requires Python 3.12+ and uv. From the repository root:
