@@ -5,7 +5,6 @@
 Requires Python 3.12+ and uv. From the repository root:
 
 ```powershell
-cd D:\duplicate-listing-finder
 uv sync
 uv run python -m duplicate_listing_finder --input listings.csv --output groups.csv
 uv run python -m unittest discover -s tests -v
@@ -42,15 +41,15 @@ Confidence is a heuristic for the weakest pair: **high** requires similarity >=0
 
 The 24 December 2026 run on the supplied dataset produced:
 
-| Metric | Result |
-|---|---:|
-| Input listings / output rows | 500 / 500 |
-| Distinct product groups | 195 |
-| Groups with multiple listings | 129 |
-| Listings in those duplicate groups | 434 |
-| Singleton groups / listings | 66 / 66 |
-| High-confidence duplicate groups | 129 |
-| Review-confidence duplicate groups | 0 |
+| Metric                             |    Result |
+| ---------------------------------- | --------: |
+| Input listings / output rows       | 500 / 500 |
+| Distinct product groups            |       195 |
+| Groups with multiple listings      |       129 |
+| Listings in those duplicate groups |       434 |
+| Singleton groups / listings        |   66 / 66 |
+| High-confidence duplicate groups   |       129 |
+| Review-confidence duplicate groups |         0 |
 
 Counts are unchanged from the first version. All 622 pairs within duplicate groups have identical normalized identities and extracted attributes and score 1.0. That explains the all-high result; it does not establish that every grouping is correct. In particular, 124 duplicate groups lack explicit condition on all members and 120 lack explicit pack quantity. Unknowns shared by both sides do not reduce this confidence label. Singletons and rejected pairs are excluded from the duplicate-group confidence counts.
 
