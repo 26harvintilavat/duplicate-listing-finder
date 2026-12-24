@@ -1,4 +1,6 @@
 # Byte-compiled / optimized / DLL files
+/listings.csv
+/groups.csv
 __pycache__/
 *.py[codz]
 *$py.class
